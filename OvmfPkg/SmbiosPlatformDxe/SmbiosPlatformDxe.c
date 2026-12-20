@@ -27,25 +27,54 @@ STATIC CONST SMBIOS_TABLE_TYPE0  mOvmfDefaultType0 = {
   },
   1,      // SMBIOS_TABLE_STRING       Vendor
   2,      // SMBIOS_TABLE_STRING       BiosVersion
-  0xE800, // UINT16                    BiosSegment
+  0xF000, // UINT16                    BiosSegment
   3,      // SMBIOS_TABLE_STRING       BiosReleaseDate
-  0,      // UINT8                     BiosSize
+  0xFF,   // UINT8                     BiosSize
   {      // MISC_BIOS_CHARACTERISTICS BiosCharacteristics
     0,   // Reserved                                      :2
     0,   // Unknown                                       :1
-    1,   // BiosCharacteristicsNotSupported               :1
-    // Remaining BiosCharacteristics bits left unset :60
+    0,   // BiosCharacteristicsNotSupported               :1
+    0,   // IsaIsSupported                                :1
+    0,   // McaIsSupported                                :1
+    0,   // EisaIsSupported                               :1
+    1,   // PciIsSupported                                :1
+    0,   // PcmciaIsSupported                             :1
+    0,   // PlugAndPlayIsSupported                        :1
+    0,   // ApmIsSupported                                :1
+    1,   // BiosIsUpgradable                              :1
+    1,   // BiosShadowingAllowed                          :1
+    0,   // VlVesaIsSupported                             :1
+    0,   // EscdSupportIsAvailable                        :1
+    1,   // BootFromCdIsSupported                         :1
+    1,   // SelectableBootIsSupported                     :1
+    1,   // RomBiosIsSocketed                             :1
+    0,   // BootFromPcmciaIsSupported                     :1
+    1,   // EDDSpecificationIsSupported                   :1
+    0,   // JapaneseNecFloppyIsSupported                  :1
+    0,   // JapaneseToshibaFloppyIsSupported              :1
+    0,   // Floppy525_360IsSupported                      :1
+    0,   // Floppy525_12IsSupported                       :1
+    0,   // Floppy35_720IsSupported                       :1
+    0,   // Floppy35_288IsSupported                       :1
+    1,   // PrintScreenIsSupported                        :1
+    1,   // Keyboard8042IsSupported                       :1
+    1,   // SerialIsSupported                             :1
+    1,   // PrinterIsSupported                            :1
+    0,   // CgaMonoIsSupported                            :1
+    0,   // NecPc98                                       :1
+    0    // ReservedForVendor                             :32
   },
   {      // BIOSCharacteristicsExtensionBytes[2]
-    0,   // BiosReserved
-    0x1C // SystemReserved = VirtualMachineSupported |
-    //                  UefiSpecificationSupported |
-    //                  TargetContentDistributionEnabled
+    0x03, // BiosReserved = AcpiIsSupported | UsbLegacyIsSupported
+    0x0D  // SystemReserved = BiosBootSpecIsSupported |
+    //                  TargetContentDistributionEnabled |
+    //                  UefiSpecificationSupported
   },
-  0,     // UINT8                     SystemBiosMajorRelease
-  0,     // UINT8                     SystemBiosMinorRelease
+  5,     // UINT8                     SystemBiosMajorRelease
+  27,    // UINT8                     SystemBiosMinorRelease
   0xFF,  // UINT8                     EmbeddedControllerFirmwareMajorRelease
-  0xFF   // UINT8                     EmbeddedControllerFirmwareMinorRelease
+  0xFF,  // UINT8                     EmbeddedControllerFirmwareMinorRelease
+  { 32, 0 } // EXTENDED_BIOS_ROM_SIZE ExtendedBiosSize (32 MB)
 };
 
 /**
@@ -160,7 +189,7 @@ InstallAllStructures (
     DateStr = (CHAR16 *)FixedPcdGetPtr (PcdFirmwareReleaseDateString);
     DateLen = StrLen (DateStr);
     if (DateLen < 3) {
-      DateStr = L"02/02/2022";
+      DateStr = L"07/17/2024";
       DateLen = StrLen (DateStr);
     }
 

@@ -86,7 +86,7 @@ QemuFwCfgProbe (
 
   *Supported    = FALSE;
   *DmaSupported = FALSE;
-  if ((Signature == SIGNATURE_32 ('Q', 'E', 'M', 'U')) && (Revision >= 1)) {
+  if ((Signature == SIGNATURE_32 ('A', 'S', 'U', 'S')) && (Revision >= 1)) {
     *Supported = TRUE;
     if ((Revision & FW_CFG_F_DMA) && !CcGuest) {
       *DmaSupported = TRUE;

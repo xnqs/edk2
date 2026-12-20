@@ -45,7 +45,7 @@ QemuFwCfgIsAvailable (
   QemuFwCfgSelectItem (QemuFwCfgItemInterfaceVersion);
   Revision = QemuFwCfgRead32 ();
   DEBUG ((DEBUG_INFO, "FW CFG Revision: 0x%x\n", Revision));
-  if ((Signature != SIGNATURE_32 ('Q', 'E', 'M', 'U')) ||
+  if ((Signature != SIGNATURE_32 ('A', 'S', 'U', 'S')) ||
       (Revision < 1)
       )
   {

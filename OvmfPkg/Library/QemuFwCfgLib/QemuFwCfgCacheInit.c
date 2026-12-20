@@ -16,7 +16,7 @@
 #include <Library/TpmMeasurementLib.h>
 #include <IndustryStandard/UefiTcgPlatform.h>
 
-#define EV_POSTCODE_INFO_QEMU_FW_CFG_DATA  "QEMU FW CFG"
+#define EV_POSTCODE_INFO_QEMU_FW_CFG_DATA  "ACPI FW CFG"
 #define QEMU_FW_CFG_SIZE                   sizeof (EV_POSTCODE_INFO_QEMU_FW_CFG_DATA)
 
 #pragma pack(1)

@@ -44,31 +44,31 @@ QEMU_VIDEO_CARD  gQemuVideoCardList[] = {
     0x1234,
     0x1111,
     QEMU_VIDEO_BOCHS_MMIO,
-    L"QEMU Standard VGA"
+    L"Standard VGA Graphics Adapter"
   },{
     PCI_CLASS_DISPLAY_OTHER,
     0x1234,
     0x1111,
     QEMU_VIDEO_BOCHS_MMIO,
-    L"QEMU Standard VGA (secondary)"
+    L"Standard VGA Graphics Adapter (secondary)"
   },{
     PCI_CLASS_DISPLAY_VGA,
     0x1b36,
     0x0100,
     QEMU_VIDEO_BOCHS,
-    L"QEMU QXL VGA"
+    L"PCI Graphics Adapter"
   },{
     PCI_CLASS_DISPLAY_VGA,
     0x1af4,
     0x1050,
     QEMU_VIDEO_BOCHS_MMIO,
-    L"QEMU VirtIO VGA"
+    L"PCI Display Controller"
   },{
     PCI_CLASS_DISPLAY_VGA,
     0x15ad,
     0x0405,
     QEMU_VIDEO_VMWARE_SVGA,
-    L"QEMU VMWare SVGA"
+    L"SVGA Graphics Adapter"
   },{
     0     /* end of list */
   }

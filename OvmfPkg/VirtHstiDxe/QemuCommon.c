@@ -26,7 +26,7 @@ VirtHstiQemuCommonVerify (
 
   switch (VirtHstiQemuFirmwareFlashCheck (PcdGet32 (PcdBfvBase))) {
     case QEMU_FIRMWARE_FLASH_WRITABLE:
-      ErrorMsg = L"qemu code pflash is writable";
+      ErrorMsg = L"firmware flash is writable";
       break;
     default:
       ErrorMsg = NULL;

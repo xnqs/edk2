@@ -19,9 +19,9 @@
 
 #langdef en-US "English"
 
-#string STR_FORMSET_TITLE        #language en-US "OVMF Platform Configuration"
-#string STR_FORMSET_HELP         #language en-US "Change various OVMF platform settings."
-#string STR_MAIN_FORM_TITLE      #language en-US "OVMF Settings"
+#string STR_FORMSET_TITLE        #language en-US "Platform Configuration"
+#string STR_FORMSET_HELP         #language en-US "Change various platform settings."
+#string STR_MAIN_FORM_TITLE      #language en-US "Platform Settings"
 #string STR_RES_CUR              #language en-US "Preferred Resolution at Next Boot"
 #string STR_RES_CUR_HELP         #language en-US "The preferred resolution of the Graphics Console at next boot. It might be unset, or even invalid (hence ignored) wrt. the video RAM size."
 #string STR_RES_NEXT             #language en-US "Change Preferred Resolution for Next Boot"

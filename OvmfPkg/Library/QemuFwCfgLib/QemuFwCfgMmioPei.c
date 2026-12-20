@@ -216,7 +216,7 @@ QemuFwCfgInitialize (
           //
           Signature = MmioRead32 (FwCfgDataAddress);
 
-          if (Signature == SIGNATURE_32 ('Q', 'E', 'M', 'U')) {
+          if (Signature == SIGNATURE_32 ('A', 'S', 'U', 'S')) {
             //
             // Build the firmware configure resource HOB.
             //

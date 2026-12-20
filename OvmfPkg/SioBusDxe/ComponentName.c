@@ -13,7 +13,7 @@
 // Driver name table
 //
 GLOBAL_REMOVE_IF_UNREFERENCED EFI_UNICODE_STRING_TABLE  mSioBusDriverNameTable[] = {
-  { "eng;en", L"OVMF Sio Bus Driver" },
+  { "eng;en", L"Super I/O Bus Driver" },
   { NULL,     NULL                   }
 };
 
