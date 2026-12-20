@@ -37,6 +37,7 @@
   DevicePathLib
   HiiLib
   HobLib
+  IoLib
   MemoryAllocationLib
   PrintLib
   UefiBootServicesTableLib
@@ -60,6 +61,7 @@
 [Guids]
   gEfiIfrTianoGuid
   gOvmfPlatformConfigGuid
+  gEfiEventExitBootServicesGuid
   gMemDebugLogHobGuid
 
 [Depex]
