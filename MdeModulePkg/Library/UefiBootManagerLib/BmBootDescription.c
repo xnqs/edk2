@@ -981,7 +981,7 @@ BmGetMiscDescription (
       if (!EFI_ERROR (Status)) {
         Description = BlockIo->Media->RemovableMedia ? L"Removable Disk" : L"Hard Drive";
       } else {
-        Description = L"Misc Device";
+        Description = L"Device";
       }
 
       break;
@@ -991,7 +991,7 @@ BmGetMiscDescription (
       if (!EFI_ERROR (Status)) {
         Description = L"Non-Block Boot Device";
       } else {
-        Description = L"Misc Device";
+        Description = L"Device";
       }
 
       break;

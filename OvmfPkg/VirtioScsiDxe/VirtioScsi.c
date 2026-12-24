@@ -1485,7 +1485,7 @@ STATIC EFI_DRIVER_BINDING_PROTOCOL  gDriverBinding = {
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio SCSI Host Driver" },
+  { "eng;en", L"PCI SCSI Host Driver" },
   { NULL,     NULL                       }
 };
 

@@ -226,7 +226,7 @@ VirtioFsGetDriverName (
     return EFI_UNSUPPORTED;
   }
 
-  *DriverName = L"Virtio Filesystem Driver";
+  *DriverName = L"PCI Filesystem Driver";
   return EFI_SUCCESS;
 }
 

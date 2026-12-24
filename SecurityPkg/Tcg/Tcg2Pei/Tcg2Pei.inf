@@ -66,6 +66,7 @@
   gEfiTpmDeviceInstanceTpm12Guid                                       ## SOMETIMES_PRODUCES     ## GUID       # TPM device identifier
   gEdkiiMigratedFvInfoGuid                                             ## SOMETIMES_CONSUMES     ## HOB
   gEdkiiFirmwareVolumeMeasurementExcludedHobGuid                       ## SOMETIMES_PRODUCES     ## HOB
+  gTpm2StartupLocalityHobGuid                                          ## SOMETIMES_PRODUCES     ## HOB
 
 [Ppis]
   gEfiPeiFirmwareVolumeInfoPpiGuid                                     ## SOMETIMES_CONSUMES     ## NOTIFY

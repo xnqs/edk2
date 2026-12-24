@@ -689,19 +689,19 @@ STATIC EFI_DRIVER_BINDING_PROTOCOL  gDriverBinding = {
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio Serial Driver" },
+  { "eng;en", L"PCI Serial Driver" },
   { NULL,     NULL                    }
 };
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDeviceNameTable[] = {
-  { "eng;en", L"Virtio Serial Device" },
+  { "eng;en", L"PCI Serial Device" },
   { NULL,     NULL                    }
 };
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mPortNameTable[] = {
-  { "eng;en", L"Virtio Serial Port" },
+  { "eng;en", L"PCI Serial Port" },
   { NULL,     NULL                  }
 };
 

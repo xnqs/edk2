@@ -15,13 +15,13 @@
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mVirtioNetDriverNameTable[] = {
-  { "eng;en", L"Virtio Network Driver" },
+  { "eng;en", L"PCI Network Driver" },
   { NULL,     NULL                     }
 };
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mVirtioNetControllerNameTable[] = {
-  { "eng;en", L"Virtio Network Device" },
+  { "eng;en", L"PCI Network Device" },
   { NULL,     NULL                     }
 };
 

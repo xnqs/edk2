@@ -1233,7 +1233,7 @@ STATIC EFI_DRIVER_BINDING_PROTOCOL  mDriverBinding = {
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio 1.0 PCI Driver" },
+  { "eng;en", L"PCI Bus Transport Driver" },
   { NULL,     NULL                     }
 };
 

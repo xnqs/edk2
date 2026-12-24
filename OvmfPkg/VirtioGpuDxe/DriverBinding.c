@@ -53,7 +53,7 @@ STATIC CONST ACPI_ADR_DEVICE_PATH  mAcpiAdr = {
 // Component Name 2 Protocol implementation.
 //
 STATIC CONST EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "en", L"Virtio GPU Driver" },
+  { "en", L"PCI Display Driver" },
   { NULL, NULL                 }
 };
 
@@ -212,7 +212,7 @@ FormatVgpuDevName (
   EFI_HANDLE           PciIoHandle;
   EFI_PCI_IO_PROTOCOL  *PciIo;
   UINTN                Segment, Bus, Device, Function;
-  STATIC CONST CHAR16  ControllerNameStem[] = L"Virtio GPU Device";
+  STATIC CONST CHAR16  ControllerNameStem[] = L"PCI Display Device";
   UINTN                ControllerNameSize;
 
   if (EFI_ERROR (

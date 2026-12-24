@@ -697,6 +697,51 @@ GetFvName (
 }
 
 /**
+  Remap low-RAM firmware volume base addresses into a realistic high 32-bit SPI
+  flash MMIO window (0xFF000000..0xFFFFFFFF) for TCG PCR 0 event log metadata.
+
+  Only the logged BlobBase field is remapped; the hashed memory buffer and
+  MeasuredFvHob entries keep the actual FV addresses so PCR 0 replay and DXE
+  measurement deduplication remain consistent.
+
+  @param[in]  FvOrgBase         Original FV base address.
+  @param[in]  FvLength          Length of FV image.
+
+  @return Remapped physical base address for event log metadata.
+**/
+STATIC
+EFI_PHYSICAL_ADDRESS
+RemapFvBlobBaseForLog (
+  IN EFI_PHYSICAL_ADDRESS  FvOrgBase,
+  IN UINT64                FvLength
+  )
+{
+  if (FvOrgBase < 0x01000000ULL) {
+    if (FvOrgBase == 0x00830000ULL) {
+      //
+      // PEIFV (0xD0000) -> 0xFFEC0000..0xFFF90000 (below SEC / Reset Vector)
+      //
+      if (FvLength <= 0x00140000ULL) {
+        return 0x100000000ULL - 0x00070000ULL - FvLength;
+      }
+    } else if (FvOrgBase == 0x00900000ULL) {
+      //
+      // DXEFV (0xE80000) -> 0xFF040000..0xFFEC0000 (contiguous below PEIFV)
+      //
+      if (FvLength <= 0x00EC0000ULL) {
+        return 0xFFEC0000ULL - FvLength;
+      }
+    }
+
+    if (FvLength < 0x01000000ULL) {
+      return 0x100000000ULL - FvLength;
+    }
+  }
+
+  return FvOrgBase;
+}
+
+/**
   Measure FV image.
   Add it into the measured FV list after the FV is measured successfully.
 
@@ -732,6 +777,7 @@ MeasureFvImage (
   UINT32                                                 HashAlgoMask;
   EFI_PHYSICAL_ADDRESS                                   FvOrgBase;
   EFI_PHYSICAL_ADDRESS                                   FvDataBase;
+  EFI_PHYSICAL_ADDRESS                                   LoggedFvBase;
   EFI_PEI_HOB_POINTERS                                   Hob;
   EDKII_MIGRATED_FV_INFO                                 *MigratedFvInfo;
 
@@ -846,6 +892,7 @@ MeasureFvImage (
   //
   // Init the log event for FV measurement
   //
+  LoggedFvBase = RemapFvBlobBaseForLog (FvOrgBase, FvLength);
   if (PcdGet32 (PcdTcgPfpMeasurementRevision) >= TCG_EfiSpecIDEventStruct_SPEC_ERRATA_TPM2_REV_105) {
     FvBlob2.BlobDescriptionSize = sizeof (FvBlob2.BlobDescription);
     CopyMem (FvBlob2.BlobDescription, FV_HANDOFF_TABLE_DESC, sizeof (FvBlob2.BlobDescription));
@@ -854,14 +901,14 @@ MeasureFvImage (
       AsciiSPrint ((CHAR8 *)FvBlob2.BlobDescription, sizeof (FvBlob2.BlobDescription), "Fv(%g)", FvName);
     }
 
-    FvBlob2.BlobBase      = FvOrgBase;
+    FvBlob2.BlobBase      = LoggedFvBase;
     FvBlob2.BlobLength    = FvLength;
     TcgEventHdr.PCRIndex  = 0;
     TcgEventHdr.EventType = EV_EFI_PLATFORM_FIRMWARE_BLOB2;
     TcgEventHdr.EventSize = sizeof (FvBlob2);
     EventData             = &FvBlob2;
   } else {
-    FvBlob.BlobBase       = FvOrgBase;
+    FvBlob.BlobBase       = LoggedFvBase;
     FvBlob.BlobLength     = FvLength;
     TcgEventHdr.PCRIndex  = 0;
     TcgEventHdr.EventType = EV_EFI_PLATFORM_FIRMWARE_BLOB;
@@ -1067,12 +1114,22 @@ PeimEntryMP (
   )
 {
   EFI_STATUS  Status;
+  UINT8       StartupLocality;
 
   //
   // install Tcg Services
   //
   Status = PeiServicesInstallPpi (&mTcgPpiList);
   ASSERT_EFI_ERROR (Status);
+
+  //
+  // Publish StartupLocality (Locality 0) so Tcg2Dxe emits the standard
+  // EV_NO_ACTION StartupLocality event after Spec ID Event03.
+  //
+  if (GetFirstGuidHob (&gTpm2StartupLocalityHobGuid) == NULL) {
+    StartupLocality = 0;
+    BuildGuidDataHob (&gTpm2StartupLocalityHobGuid, &StartupLocality, sizeof (StartupLocality));
+  }
 
   if (PcdGet8 (PcdTpm2ScrtmPolicy) == 1) {
     Status = MeasureCRTMVersion ();

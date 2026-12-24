@@ -1003,7 +1003,7 @@ EFI_COMPONENT_NAME_PROTOCOL  gComponentName;
 // Driver name to be displayed
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio Input Driver" },
+  { "eng;en", L"PCI Input Driver" },
   { NULL,     NULL                   }
 };
 
@@ -1031,7 +1031,7 @@ VirtioInputGetDriverName (
 // Device name to be displayed
 STATIC
 EFI_UNICODE_STRING_TABLE  mDeviceNameTable[] = {
-  { "eng;en", L"Red Hat Virtio Input device" },
+  { "eng;en", L"PCI Input Device" },
   { NULL,     NULL                           }
 };
 

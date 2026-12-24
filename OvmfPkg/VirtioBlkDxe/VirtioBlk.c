@@ -1280,7 +1280,7 @@ STATIC EFI_DRIVER_BINDING_PROTOCOL  gDriverBinding = {
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio Block Driver" },
+  { "eng;en", L"PCI Block Storage Driver" },
   { NULL,     NULL                   }
 };
 

@@ -65,7 +65,7 @@ FV = SECFV
 ################################################################################
 
 [FV.SECFV]
-FvNameGuid         = 763BED0D-DE9F-48F5-81F1-3E90E1B1A015
+FvNameGuid         = B52E192C-F936-46EC-B416-7C5EEF26CCF1
 BlockSize          = 0x1000
 FvAlignment        = 16
 ERASE_POLARITY     = 1
@@ -96,7 +96,7 @@ INF  RuleOverride=RESET_VECTOR OvmfPkg/ResetVector/ResetVector.inf
 
 ################################################################################
 [FV.PEIFV]
-FvNameGuid         = 6938079B-B503-4E3D-9D24-B28337A25806
+FvNameGuid         = C24BBB97-78F6-45F4-985D-86582219F09C
 BlockSize          = 0x10000
 FvAlignment        = 16
 ERASE_POLARITY     = 1
@@ -149,7 +149,7 @@ INF  FILE_GUID = $(UP_CPU_PEI_GUID) UefiCpuPkg/CpuMpPei/CpuMpPei.inf
 
 [FV.DXEFV]
 FvForceRebase      = FALSE
-FvNameGuid         = 7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1
+FvNameGuid         = 7D0C35A1-4058-4679-9534-C344047A0EC9
 BlockSize          = 0x10000
 FvAlignment        = 16
 ERASE_POLARITY     = 1
@@ -398,7 +398,7 @@ INF MdeModulePkg/Universal/SmbiosMeasurementDxe/SmbiosMeasurementDxe.inf
 ################################################################################
 
 [FV.FVMAIN_COMPACT]
-FvNameGuid         = 48DB5E17-707C-472D-91CD-1613E7EF51B0
+FvNameGuid         = CB7BFA85-693A-4939-97BA-83A4DE364111
 FvAlignment        = 16
 ERASE_POLARITY     = 1
 MEMORY_MAPPED      = TRUE

@@ -689,7 +689,7 @@ STATIC EFI_DRIVER_BINDING_PROTOCOL  gDriverBinding = {
 
 STATIC
 EFI_UNICODE_STRING_TABLE  mDriverNameTable[] = {
-  { "eng;en", L"Virtio Random Number Generator Driver" },
+  { "eng;en", L"PCI Random Number Generator Driver" },
   { NULL,     NULL                                     }
 };
 
